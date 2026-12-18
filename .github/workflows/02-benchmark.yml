@@ -1,0 +1,97 @@
+name: 02 - Benchmark upscale models
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "Bộ test"
+        type: choice
+        options: [both, photo, anime]
+        default: both
+      samples:
+        description: "Số ảnh dùng để test (tối đa = số ảnh trong data/)"
+        default: "30"
+      modes:
+        description: "Kiểu giảm độ phân giải: clean,real"
+        default: "clean,real"
+      only:
+        description: "Chỉ chạy các model này (tên cách nhau dấu phẩy, trống = tất cả)"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - id: plan
+        working-directory: bench
+        run: python plan.py --suite "${{ inputs.suite }}" --only "${{ inputs.only }}"
+
+  run:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: models_cache
+          key: models-${{ hashFiles('bench/models.json') }}-${{ matrix.model }}
+      - name: Test ${{ matrix.suite }} / ${{ matrix.model }}
+        working-directory: bench
+        run: python run_model.py --model "${{ matrix.model }}" --suite "${{ matrix.suite }}" --n "${{ inputs.samples }}" --modes "${{ inputs.modes }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.suite }}-${{ matrix.model }}
+          path: results
+          if-no-files-found: ignore
+          retention-days: 7
+
+  report:
+    needs: [plan, run]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: results-*
+          merge-multiple: true
+          path: results
+      - name: Build package for Claude
+        working-directory: bench
+        run: python report.py
+      - name: Summary
+        run: head -c 60000 out/claude_package/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: claude_package
+          path: |
+            out/claude_package.zip
+            out/claude_package
+          retention-days: 30

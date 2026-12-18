@@ -1,0 +1,8 @@
+# Chỉ dùng ở workflow 01 (tải dataset)
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+Pillow==10.4.0
+requests==2.32.3
+datasets==2.21.0
+pyarrow==17.0.0
+huggingface_hub==0.24.6

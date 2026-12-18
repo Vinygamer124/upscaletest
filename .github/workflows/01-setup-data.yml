@@ -1,0 +1,47 @@
+name: 01 - Setup data (30 ảnh photo + 30 ảnh anime)
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Số ảnh mỗi bộ"
+        default: "30"
+      crop:
+        description: "Cạnh crop HR (chia hết cho 2,3,4)"
+        default: "384"
+      seed:
+        description: "Seed chọn ảnh"
+        default: "42"
+      anime_dataset:
+        description: "Dataset Hugging Face cho anime (để trống = pepper13/anime-captions). Hoặc tự đặt ảnh vào data/anime_source/"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-data.txt
+      - run: pip install -r requirements-data.txt
+      - name: Photo (DIV2K valid HR)
+        run: python bench/prepare_data.py --suite photo --n "${{ inputs.count }}" --crop "${{ inputs.crop }}" --seed "${{ inputs.seed }}"
+      - name: Anime
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.anime_dataset }}" ]; then ARGS="--hf-dataset ${{ inputs.anime_dataset }}"; fi
+          python bench/prepare_data.py --suite anime --n "${{ inputs.count }}" --crop "${{ inputs.crop }}" --seed "${{ inputs.seed }}" $ARGS
+      - name: Commit data
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f data/photo data/anime
+          git commit -m "data: ${{ inputs.count }} photo + ${{ inputs.count }} anime HR crops" || echo "không có thay đổi"
+          git push

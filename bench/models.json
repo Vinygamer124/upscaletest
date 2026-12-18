@@ -1,0 +1,29 @@
+{
+  "_doc": "scale=1 là model restore (task: deblur | unresize). suites: photo = test trên 30 ảnh dataset ảnh thật; anime = test trên 30 ảnh dataset anime. Model anime chỉ chạy suite anime; vài model tổng quát chạy cả 2 suite để làm mốc so sánh trên anime.",
+  "models": [
+    {"name": "1x-Fatality-DeBlur", "path": "upscalers/1x-Fatality-DeBlur.onnx", "scale": 1, "task": "deblur", "suites": ["photo"], "note": "khử mờ 1x"},
+    {"name": "1x-UnResize-V3", "path": "upscalers/1x-UnResize-V3.onnx", "scale": 1, "task": "unresize", "suites": ["photo"], "note": "khử artifact do resize 1x"},
+    {"name": "2xLiveActionV1_SPAN_490000", "path": "upscalers/2xLiveActionV1_SPAN_490000.onnx", "scale": 2, "suites": ["photo"], "note": "chuyên live action, rất nhẹ"},
+    {"name": "2xVHS2HD-RealPLKSR", "path": "upscalers/2xVHS2HD-RealPLKSR.onnx", "scale": 2, "suites": ["photo"], "note": "chuyên video VHS"},
+    {"name": "2x_Text2HD_v.1-RealPLKSR", "path": "upscalers/2x_Text2HD_v.1-RealPLKSR.onnx", "scale": 2, "suites": ["photo"], "note": "chuyên văn bản/chữ"},
+    {"name": "4x-FrankendataPretrainer_SRFormer400K", "path": "upscalers/4x-FrankendataPretrainer_SRFormer400K.onnx", "scale": 4, "pad_mult": 48, "suites": ["photo"], "note": "pretrainer SRFormer, nặng"},
+    {"name": "4xRealWebPhoto_v2_rgt_s", "path": "upscalers/4xRealWebPhoto_v2_rgt_s.onnx", "scale": 4, "pad_mult": 48, "suites": ["photo"], "note": "ảnh web thật"},
+    {"name": "4xRealWebPhoto_v4_dat2", "path": "upscalers/4xRealWebPhoto_v4_dat2.onnx", "scale": 4, "pad_mult": 48, "suites": ["photo"], "note": "ảnh web thật"},
+    {"name": "BSRGAN_SwinIR-M_x4_GAN", "path": "upscalers/BSRGAN_SwinIR-M_x4_GAN.onnx", "scale": 4, "pad_mult": 48, "suites": ["photo"], "note": "GAN, ảnh thật"},
+    {"name": "DAT_2_x2", "path": "upscalers/DAT_2_x2.onnx", "scale": 2, "pad_mult": 48, "suites": ["photo"], "note": "DAT-2 thiên PSNR"},
+    {"name": "DAT_2_x3", "path": "upscalers/DAT_2_x3.onnx", "scale": 3, "pad_mult": 48, "suites": ["photo"], "note": "DAT-2 thiên PSNR"},
+    {"name": "DAT_2_x4", "path": "upscalers/DAT_2_x4.onnx", "scale": 4, "pad_mult": 48, "suites": ["photo", "anime"], "note": "DAT-2 thiên PSNR"},
+    {"name": "swin2SR-x4-bsrgan-psnr", "path": "upscalers/swin2SR-x4-bsrgan-psnr.onnx", "scale": 4, "pad_mult": 48, "suites": ["photo"], "note": "Swin2SR thiên PSNR"},
+
+    {"name": "RealESR-AnimeVideo-x4v3", "path": "upscalers/RealESR-AnimeVideo-x4v3.onnx", "scale": 4, "suites": ["anime"], "note": "anime video, rất nhẹ"},
+
+    {"name": "RealESRGAN-x4v3", "path": "onnx/enhance/upscale/RealESRGAN-x4v3.ort", "scale": 4, "suites": ["photo", "anime"], "note": "general-x4v3 nhẹ"},
+    {"name": "RealESRGAN_x2plus", "path": "onnx/enhance/upscale/RealESRGAN_x2plus.ort", "scale": 2, "suites": ["photo"], "note": "Real-ESRGAN x2"},
+    {"name": "RealESRGAN_x4plus", "path": "onnx/enhance/upscale/RealESRGAN_x4plus.ort", "scale": 4, "suites": ["photo", "anime"], "note": "Real-ESRGAN x4 chuẩn"},
+    {"name": "RealESRGAN_x4plus_anime_4B32F", "path": "onnx/enhance/upscale/RealESRGAN_x4plus_anime_4B32F.ort", "scale": 4, "suites": ["anime"], "note": "anime 4 block"},
+    {"name": "RealESRGAN_x4plus_anime_6B", "path": "onnx/enhance/upscale/RealESRGAN_x4plus_anime_6B.ort", "scale": 4, "suites": ["anime"], "note": "anime 6 block"},
+    {"name": "RealESRNet_x4plus", "path": "onnx/enhance/upscale/RealESRNet_x4plus.ort", "scale": 4, "suites": ["photo"], "note": "bản PSNR của Real-ESRGAN"},
+    {"name": "x4-UltraSharpV2_Lite_fp16_op17", "path": "onnx/enhance/upscale/x4-UltraSharpV2_Lite_fp16_op17.ort", "scale": 4, "suites": ["photo", "anime"], "note": "UltraSharp V2 Lite fp16"},
+    {"name": "x4-UltraSharpV2_fp32_op17", "path": "onnx/enhance/upscale/x4-UltraSharpV2_fp32_op17.ort", "scale": 4, "suites": ["photo", "anime"], "note": "UltraSharp V2 fp32"}
+  ]
+}
