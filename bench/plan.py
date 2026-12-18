@@ -1,3 +1,4 @@
+"""Sinh matrix (suite x model) cho workflow benchmark. Chỉ dùng thư viện chuẩn (job plan không cài pip)."""
 import argparse
 import json
 import os

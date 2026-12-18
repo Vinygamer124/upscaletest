@@ -104,6 +104,7 @@ def main():
     ap.add_argument("--crop", type=int, default=384, help="cạnh crop HR, nên chia hết cho 2,3,4 (384 ok)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--min-side", type=int, default=0, help="bỏ ảnh nhỏ hơn cạnh này (mặc định: anime 768, photo = crop)")
+    ap.add_argument("--min-detail", type=float, default=None, help="ngưỡng độ chi tiết (Laplacian var); mặc định photo 20, anime 5")
     ap.add_argument("--scan", type=int, default=400, help="anime: quét tối đa bấy nhiêu ảnh từ dataset")
     ap.add_argument("--photo-url", default=DIV2K_URL)
     ap.add_argument("--hf-dataset", action="append", default=[])
@@ -128,22 +129,35 @@ def main():
         source, src_name = iter_anime(repos, a.scan, a.seed), ",".join(repos)
 
     min_side = a.min_side or (768 if a.suite == "anime" else a.crop)
-    cands = []
+    min_detail = a.min_detail if a.min_detail is not None else (5.0 if a.suite == "anime" else 20.0)
+    cands, seen, rej_small, rej_flat = [], 0, 0, 0
     for name, img in source:
+        seen += 1
         img.load()
-        if min(img.size) < max(min_side, a.crop):
+        if min(img.size) < a.crop:
+            rej_small += 1
             continue
         res = best_crop(img, a.crop, rng)
         if res is None:
+            rej_small += 1
             continue
         crop, xy, s = res
-        if s < 20:  # bỏ ảnh quá phẳng / quá mờ
+        if s < min_detail:  # bỏ ảnh quá phẳng / quá mờ
+            rej_flat += 1
             continue
         cands.append((name, crop, xy, s, img.size))
-    print(f"{len(cands)} ảnh hợp lệ")
-    if len(cands) < a.n:
-        print(f"CẢNH BÁO: chỉ có {len(cands)} < {a.n} ảnh")
-    chosen = rng.sample(cands, min(a.n, len(cands)))
+    print(f"Quét {seen} ảnh: {len(cands)} hợp lệ, {rej_small} quá nhỏ (<{a.crop}px), {rej_flat} quá phẳng/mờ (detail<{min_detail})")
+    if not cands:
+        sys.exit("Không có ảnh nào hợp lệ -> KHÔNG ghi dữ liệu. Đổi dataset (--hf-dataset) hoặc đặt ảnh vào data/<suite>_source/.")
+    # ưu tiên ảnh đủ lớn (>= min_side), thiếu thì lấy thêm ảnh nhỏ hơn
+    big = [c for c in cands if min(c[4]) >= min_side]
+    small = [c for c in cands if min(c[4]) < min_side]
+    chosen = rng.sample(big, min(a.n, len(big)))
+    if len(chosen) < a.n and small:
+        print(f"Chỉ {len(big)} ảnh >= {min_side}px, bổ sung ảnh nhỏ hơn cho đủ {a.n}")
+        chosen += rng.sample(small, min(a.n - len(chosen), len(small)))
+    if len(chosen) < a.n:
+        print(f"CẢNH BÁO: chỉ có {len(chosen)} < {a.n} ảnh")
     chosen.sort(key=lambda t: t[0])
 
     manifest = {"suite": a.suite, "source": src_name, "crop": a.crop, "seed": a.seed, "images": []}
