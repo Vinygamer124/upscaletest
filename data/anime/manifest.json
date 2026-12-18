@@ -1,0 +1,368 @@
+{
+  "suite": "anime",
+  "source": "pepper13/anime-captions",
+  "crop": 384,
+  "seed": 42,
+  "images": [
+    {
+      "file": "00_pepper13_anime-captions_00017.png",
+      "source_name": "pepper13_anime-captions_00017",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        98,
+        59
+      ]
+    },
+    {
+      "file": "01_pepper13_anime-captions_00033.png",
+      "source_name": "pepper13_anime-captions_00033",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        10,
+        7
+      ]
+    },
+    {
+      "file": "02_pepper13_anime-captions_00054.png",
+      "source_name": "pepper13_anime-captions_00054",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        42,
+        112
+      ]
+    },
+    {
+      "file": "03_pepper13_anime-captions_00061.png",
+      "source_name": "pepper13_anime-captions_00061",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        82,
+        15
+      ]
+    },
+    {
+      "file": "04_pepper13_anime-captions_00103.png",
+      "source_name": "pepper13_anime-captions_00103",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        53,
+        53
+      ]
+    },
+    {
+      "file": "05_pepper13_anime-captions_00105.png",
+      "source_name": "pepper13_anime-captions_00105",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        77,
+        55
+      ]
+    },
+    {
+      "file": "06_pepper13_anime-captions_00106.png",
+      "source_name": "pepper13_anime-captions_00106",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        70,
+        29
+      ]
+    },
+    {
+      "file": "07_pepper13_anime-captions_00113.png",
+      "source_name": "pepper13_anime-captions_00113",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        64,
+        75
+      ]
+    },
+    {
+      "file": "08_pepper13_anime-captions_00138.png",
+      "source_name": "pepper13_anime-captions_00138",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        53,
+        41
+      ]
+    },
+    {
+      "file": "09_pepper13_anime-captions_00156.png",
+      "source_name": "pepper13_anime-captions_00156",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        55,
+        78
+      ]
+    },
+    {
+      "file": "10_pepper13_anime-captions_00183.png",
+      "source_name": "pepper13_anime-captions_00183",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        14,
+        68
+      ]
+    },
+    {
+      "file": "11_pepper13_anime-captions_00196.png",
+      "source_name": "pepper13_anime-captions_00196",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        49,
+        64
+      ]
+    },
+    {
+      "file": "12_pepper13_anime-captions_00226.png",
+      "source_name": "pepper13_anime-captions_00226",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        64,
+        70
+      ]
+    },
+    {
+      "file": "13_pepper13_anime-captions_00240.png",
+      "source_name": "pepper13_anime-captions_00240",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        63,
+        62
+      ]
+    },
+    {
+      "file": "14_pepper13_anime-captions_00252.png",
+      "source_name": "pepper13_anime-captions_00252",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        63,
+        70
+      ]
+    },
+    {
+      "file": "15_pepper13_anime-captions_00257.png",
+      "source_name": "pepper13_anime-captions_00257",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        55,
+        88
+      ]
+    },
+    {
+      "file": "16_pepper13_anime-captions_00259.png",
+      "source_name": "pepper13_anime-captions_00259",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        36,
+        63
+      ]
+    },
+    {
+      "file": "17_pepper13_anime-captions_00262.png",
+      "source_name": "pepper13_anime-captions_00262",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        65,
+        41
+      ]
+    },
+    {
+      "file": "18_pepper13_anime-captions_00267.png",
+      "source_name": "pepper13_anime-captions_00267",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        23,
+        23
+      ]
+    },
+    {
+      "file": "19_pepper13_anime-captions_00280.png",
+      "source_name": "pepper13_anime-captions_00280",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        99,
+        45
+      ]
+    },
+    {
+      "file": "20_pepper13_anime-captions_00283.png",
+      "source_name": "pepper13_anime-captions_00283",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        85,
+        105
+      ]
+    },
+    {
+      "file": "21_pepper13_anime-captions_00286.png",
+      "source_name": "pepper13_anime-captions_00286",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        63,
+        74
+      ]
+    },
+    {
+      "file": "22_pepper13_anime-captions_00302.png",
+      "source_name": "pepper13_anime-captions_00302",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        28,
+        68
+      ]
+    },
+    {
+      "file": "23_pepper13_anime-captions_00333.png",
+      "source_name": "pepper13_anime-captions_00333",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        28,
+        11
+      ]
+    },
+    {
+      "file": "24_pepper13_anime-captions_00369.png",
+      "source_name": "pepper13_anime-captions_00369",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        74,
+        64
+      ]
+    },
+    {
+      "file": "25_pepper13_anime-captions_00382.png",
+      "source_name": "pepper13_anime-captions_00382",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        65,
+        46
+      ]
+    },
+    {
+      "file": "26_pepper13_anime-captions_00387.png",
+      "source_name": "pepper13_anime-captions_00387",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        87,
+        83
+      ]
+    },
+    {
+      "file": "27_pepper13_anime-captions_00389.png",
+      "source_name": "pepper13_anime-captions_00389",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        94,
+        3
+      ]
+    },
+    {
+      "file": "28_pepper13_anime-captions_00392.png",
+      "source_name": "pepper13_anime-captions_00392",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        66,
+        114
+      ]
+    },
+    {
+      "file": "29_pepper13_anime-captions_00397.png",
+      "source_name": "pepper13_anime-captions_00397",
+      "source_size": [
+        512,
+        512
+      ],
+      "crop_xy": [
+        61,
+        15
+      ]
+    }
+  ]
+}

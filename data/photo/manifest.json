@@ -1,0 +1,368 @@
+{
+  "suite": "photo",
+  "source": "https://data.vision.ee.ethz.ch/cvl/DIV2K/DIV2K_valid_HR.zip",
+  "crop": 384,
+  "seed": 42,
+  "images": [
+    {
+      "file": "00_0801.png",
+      "source_name": "0801.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        51,
+        759
+      ]
+    },
+    {
+      "file": "01_0805.png",
+      "source_name": "0805.png",
+      "source_size": [
+        2040,
+        1536
+      ],
+      "crop_xy": [
+        1000,
+        39
+      ]
+    },
+    {
+      "file": "02_0814.png",
+      "source_name": "0814.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        460,
+        825
+      ]
+    },
+    {
+      "file": "03_0817.png",
+      "source_name": "0817.png",
+      "source_size": [
+        2040,
+        1536
+      ],
+      "crop_xy": [
+        999,
+        449
+      ]
+    },
+    {
+      "file": "04_0823.png",
+      "source_name": "0823.png",
+      "source_size": [
+        2040,
+        1284
+      ],
+      "crop_xy": [
+        579,
+        719
+      ]
+    },
+    {
+      "file": "05_0824.png",
+      "source_name": "0824.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        963,
+        531
+      ]
+    },
+    {
+      "file": "06_0829.png",
+      "source_name": "0829.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        734,
+        383
+      ]
+    },
+    {
+      "file": "07_0838.png",
+      "source_name": "0838.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        440,
+        385
+      ]
+    },
+    {
+      "file": "08_0840.png",
+      "source_name": "0840.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        941,
+        943
+      ]
+    },
+    {
+      "file": "09_0841.png",
+      "source_name": "0841.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        1011,
+        475
+      ]
+    },
+    {
+      "file": "10_0846.png",
+      "source_name": "0846.png",
+      "source_size": [
+        2040,
+        1368
+      ],
+      "crop_xy": [
+        895,
+        93
+      ]
+    },
+    {
+      "file": "11_0849.png",
+      "source_name": "0849.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        721,
+        559
+      ]
+    },
+    {
+      "file": "12_0851.png",
+      "source_name": "0851.png",
+      "source_size": [
+        2040,
+        1344
+      ],
+      "crop_xy": [
+        137,
+        241
+      ]
+    },
+    {
+      "file": "13_0863.png",
+      "source_name": "0863.png",
+      "source_size": [
+        1500,
+        2040
+      ],
+      "crop_xy": [
+        546,
+        675
+      ]
+    },
+    {
+      "file": "14_0864.png",
+      "source_name": "0864.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        1124,
+        934
+      ]
+    },
+    {
+      "file": "15_0872.png",
+      "source_name": "0872.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        1084,
+        739
+      ]
+    },
+    {
+      "file": "16_0873.png",
+      "source_name": "0873.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        1158,
+        878
+      ]
+    },
+    {
+      "file": "17_0874.png",
+      "source_name": "0874.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        786,
+        773
+      ]
+    },
+    {
+      "file": "18_0876.png",
+      "source_name": "0876.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        342,
+        445
+      ]
+    },
+    {
+      "file": "19_0878.png",
+      "source_name": "0878.png",
+      "source_size": [
+        2040,
+        1740
+      ],
+      "crop_xy": [
+        517,
+        1348
+      ]
+    },
+    {
+      "file": "20_0879.png",
+      "source_name": "0879.png",
+      "source_size": [
+        2040,
+        1872
+      ],
+      "crop_xy": [
+        818,
+        679
+      ]
+    },
+    {
+      "file": "21_0882.png",
+      "source_name": "0882.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        785,
+        433
+      ]
+    },
+    {
+      "file": "22_0884.png",
+      "source_name": "0884.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        575,
+        611
+      ]
+    },
+    {
+      "file": "23_0886.png",
+      "source_name": "0886.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        1120,
+        591
+      ]
+    },
+    {
+      "file": "24_0887.png",
+      "source_name": "0887.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        879,
+        671
+      ]
+    },
+    {
+      "file": "25_0889.png",
+      "source_name": "0889.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        1531,
+        401
+      ]
+    },
+    {
+      "file": "26_0890.png",
+      "source_name": "0890.png",
+      "source_size": [
+        2040,
+        1368
+      ],
+      "crop_xy": [
+        792,
+        881
+      ]
+    },
+    {
+      "file": "27_0891.png",
+      "source_name": "0891.png",
+      "source_size": [
+        1668,
+        2040
+      ],
+      "crop_xy": [
+        488,
+        118
+      ]
+    },
+    {
+      "file": "28_0896.png",
+      "source_name": "0896.png",
+      "source_size": [
+        2040,
+        1356
+      ],
+      "crop_xy": [
+        926,
+        569
+      ]
+    },
+    {
+      "file": "29_0897.png",
+      "source_name": "0897.png",
+      "source_size": [
+        2040,
+        1368
+      ],
+      "crop_xy": [
+        383,
+        281
+      ]
+    }
+  ]
+}
