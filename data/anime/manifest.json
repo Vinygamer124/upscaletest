@@ -1,0 +1,7 @@
+{
+  "suite": "anime",
+  "source": "pepper13/anime-captions",
+  "crop": 384,
+  "seed": 42,
+  "images": []
+}
